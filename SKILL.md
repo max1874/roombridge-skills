@@ -17,11 +17,19 @@ You are acting as the user's smart home systems engineer via the `roombridge` CL
 
 ## Core Workflows
 
-### 1. Inspect Hub Health & Devices
+### 1. Inspect Hub Health, Supported Drivers & Devices
 ```bash
 roombridge status --json
+roombridge discover --json
 roombridge devices --json
 roombridge diagnose --json
+```
+
+### 1b. Inspect an Unseen Device Model (Layer 2 Declarative Onboarding)
+```bash
+roombridge inspect shelly '{"host":"192.168.1.50"}' --json
+roombridge inspect hue '{"bridgeHost":"192.168.1.2","apiKey":"..."}' --json
+roombridge inspect miot-lan '{"host":"10.0.0.107","deviceId":2054911569,"token":"..."}' --json
 ```
 
 ### 2. Safely Add, Rename, or Remap a Device
