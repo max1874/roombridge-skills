@@ -1,0 +1,31 @@
+# Example Layer 2 declarative mapping for Xiaomi Water Leak Sensor 2
+mapping:
+  protocol: miot
+  model: xiaomi.flood.oh83w
+  homekit:
+    enabled: true
+    category: sensor
+    services:
+      - type: LeakSensor
+        subtype: floor
+        name_suffix: "Floor Leak"
+        characteristics:
+          LeakDetected:
+            read: { siid: 2, piid: 1006 }
+            transform: bool_to_uint8
+      - type: LeakSensor
+        subtype: top
+        name_suffix: "Top Splash"
+        characteristics:
+          LeakDetected:
+            read: { siid: 2, piid: 1123 }
+            transform: bool_to_uint8
+      - type: Battery
+        characteristics:
+          BatteryLevel:
+            read: { siid: 3, piid: 1003 }
+            range: [0, 100]
+  guardrails:
+    protected: false
+    readback_timeout_ms: 5000
+    write_only_changed: true
